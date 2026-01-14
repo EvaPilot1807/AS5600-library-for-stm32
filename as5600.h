@@ -12,7 +12,7 @@
 
 void startAngle();
 void endAngle();
-void burnAngle();
+void as5600InitDefault();
 void readRawAngle(int16_t *rot);
 
 #endif /* INC_AS5600_H_ */

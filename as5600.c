@@ -34,11 +34,17 @@ void endAngle(){
 	HAL_I2C_Mem_Write(&hi2c1, address, mpos2, 1, data, 2, 1000);
 }
 
-void burnAngle(){
-	uint8_t temp = 0x80;
-	HAL_I2C_Mem_Write(&hi2c1, address, 0xff, 1, &temp, 1, 1000);
-}
+void as5600InitDefault(){
+	uint8_t data1[2];
+	uint8_t data2[2];
+	data1[0] = 0b00001010;
+	data1[1] = 0b10101010;
+	data2[0] = 0b00001010;
+	data2[1] = 0b01010101;
+	HAL_I2C_Mem_Write(&hi2c1, address, zpos2, 1, data1 , 2, 1000);
+	HAL_I2C_Mem_Write(&hi2c1, address, mpos2, 1, data2 , 2, 1000);
 
+}
 
 void readRawAngle(int16_t *rot){
 
